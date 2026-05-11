@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Scanner - Cyber Edition</title>
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: #00ffcc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        /* Hiệu ứng khung Neon Cyberpunk */
+        .card {
+            background: rgba(15, 15, 15, 0.95);
+            padding: 40px;
+            border: 2px solid #ff0055;
+            box-shadow: 0 0 20px #ff0055, inset 0 0 10px #ff0055;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 5px;
+        }
+        h1 {
+            font-size: 1.5rem;
+            color: #00ffcc;
+            text-shadow: 0 0 10px #00ffcc;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #1a1a1a;
+            border: 1px solid #ff0055;
+            color: #fff;
+            box-sizing: border-box;
+            outline: none;
+        }
+        input:focus {
+            border-color: #00ffcc;
+            box-shadow: 0 0 10px #00ffcc;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            color: #ff0055;
+            border: 2px solid #ff0055;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        button:hover {
+            background: #ff0055;
+            color: #fff;
+            box-shadow: 0 0 25px #ff0055;
+        }
+        #status {
+            margin-top: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+        }
+        #result {
+            margin-top: 15px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff0055;
+            text-shadow: 0 0 15px #ff0055;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Love Detector v2.1</h1>
+    <input type="text" id="nameNam" placeholder="Họ tên Nam...">
+    <input type="text" id="nameNu" placeholder="Họ tên Nữ...">
+    <button onclick="checkDestiny()">QUÉT DỮ LIỆU</button>
+    
+    <div id="status"></div>
+    <div id="result"></div>
+</div>
+
+<script>
+    function checkDestiny() {
+        let nam = document.getElementById('nameNam').value.trim().toLowerCase();
+        let nu = document.getElementById('nameNu').value.trim().toLowerCase();
+        const status = document.getElementById('status');
+        const result = document.getElementById('result');
+
+        if (!nam || !nu) {
+            status.innerHTML = "LỖI: CHƯA NHẬP ĐỦ DỮ LIỆU!";
+            result.innerHTML = "";
+            return;
+        }
+
+        status.innerHTML = "ĐANG TRUY XUẤT DATABASE...";
+        result.innerHTML = "";
+
+        setTimeout(() => {
+            status.innerHTML = "PHÂN TÍCH TẦN SỐ ĐỊNH MỆNH...";
+            
+            setTimeout(() => {
+                let percent = 0;
+
+                // LOGIC ĐẶC BIỆT: Cố định 100% cho Vinh và My
+                const isVinh = nam.includes("đỗ hoàng vinh") || nam.includes("hoàng vinh");
+                const isMy = nu.includes("nguyễn thị diễm my") || nu.includes("diễm my");
+
+                if (isVinh && isMy) {
+                    percent = 100;
+                } else {
+                    // Thuật toán Hash cố định cho các tên khác
+                    let combined = (nam + nu).split('').sort().join('');
+                    let sum = 0;
+                    for (let i = 0; i < combined.length; i++) {
+                        sum += combined.charCodeAt(i);
+                    }
+                    percent = (sum % 41) + 55; // Ra kết quả từ 55% đến 95% cho tự nhiên
+                }
+
+                status.innerHTML = "KẾT QUẢ TƯƠNG THÍCH:";
+                result.innerHTML = percent + "%";
+            }, 1000);
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
